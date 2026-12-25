@@ -1,0 +1,11 @@
+# Penny+ Auto 7
+
+The Auto wallet is separate from Penny+ Share. Back up Share using Export CSV, then import the file once in Auto if desired. Use PKR. In Settings → Automatic transactions enable the wallet apps, optional SMS notifications, Auto-add payments and Instant confirmation. Save preferences and allow notifications. Open Manage notification access only if comfortable granting a broad notification permission. Return and check that the listener is connected. Use Test purpose buttons for a simulated receipt without a ledger change.
+
+Recognized outgoing payments are committed locally before confirmation. Expand a payment notification to select Food, Transport or More. More opens a category picker and optional note. No response is required to save. Inferred purposes are guesses, especially for personal transfers. Transfers to your own accounts can count as spending. Check Activity and delete those entries if appropriate. Incoming and possible duplicate entries wait for review. A missing alert, hidden content, unsupported language, force-stop or OS restrictions can prevent capture. Use Activity to correct categories or descriptions. Existing payments are not imported from wallet servers.
+
+No internet or SMS inbox permission. Supported wallet app IDs and English PKR patterns are in src/Payment.java. SMS sender labels can be spoofed. The app retains a local ledger and up to 1,000 parsed alerts with provider, reference when detected, amount, category, source, direction and time. Revoke access in Android settings to stop the listener. Keep Play Protect enabled. The diagnostic helper only reports device status and recent error codes. It never installs the app.
+
+Build with Android SDK 36, Build Tools 36.0.0, Bash, zip and JDK 21. Set ANDROID_HOME, KEYSTORE (absolute path) and PASS for your own signing key and run bash build.sh. A different signer cannot update an existing package. The supplied APK was packaged from the same source via bundletool 1.18.2 in universal mode. Private keys are excluded.
+
+For JVM tests compile src/Payment.java, src/Ledger.java, src/Purpose.java and all three Test.java files with org.json 20240303 on the classpath. Run PaymentTest, LedgerTest and PurposeTest under com.penny.dailyexpenses with assertions enabled. Android system permissions, installation and bank compatibility require real device testing.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f8f5" />
+    <meta
+      name="description"
+      content="See what came in, what you spent and what’s left. Your personal, offline expense tracker."
+    />
+    <title>Penny · Daily expenses</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="frame bar">
+        <button class="brand plain" data-view="overview" aria-label="Penny home">
+          <img src="./icon.svg" width="38" height="38" alt="" />penny<span>.</span>
+        </button>
+        <nav aria-label="Main">
+          <button data-view="overview">
+            <i data-ico="home"></i><span class="large">Overview</span><span class="small">Home</span>
+          </button>
+          <button data-view="transactions"><i data-ico="history"></i>Activity</button>
+          <button data-add="expense" class="mobile-add" aria-label="Add entry">
+            <i data-ico="plus"></i>
+          </button>
+          <button data-view="insights"><i data-ico="pie"></i>Insights</button>
+          <button data-view="ask"><i data-ico="chat"></i>Ask Penny</button>
+        </nav>
+        <div class="tools">
+          <button data-demo class="try" hidden>Try demo</button
+          ><button class="ghost round" data-settings aria-label="Settings and backup">
+            <i data-ico="settings"></i></button
+          ><button class="primary desktop-add" data-add="expense">
+            <i data-ico="plus"></i>Add entry
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <div id="notice" role="status"></div>
+      <div class="heading">
+        <h1 id="pageTitle"></h1>
+        <div class="period">
+          <button class="plain" data-step="-1" aria-label="Previous month">
+            <i data-ico="left"></i>
+          </button>
+          <button class="plain" id="monthLabel" data-month></button>
+          <button class="plain" data-step="1" aria-label="Next month"><i data-ico="right"></i></button>
+        </div>
+      </div>
+      <section id="screen"></section>
+    </main>
+    <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+    <div class="toast" role="status" id="toast" hidden></div>
+    <script src="./finance.js"></script>
+    <script src="./assistant.js"></script>
+    <script src="./icons.js"></script>
+    <script src="./app.js"></script>
+    <script src="./sync.js"></script>
+  </body>
+</html>
